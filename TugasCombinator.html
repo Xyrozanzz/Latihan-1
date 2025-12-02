@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Combinator Selectors Example</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<style>
+    .menu a {
+        text-decoration: none;
+        color: #333;
+    }
+
+
+    /* > adalah child combinator: memilih <ul> yang merupakan child langsung dari .nav */
+    .nav>ul {
+        list-style-type: none;
+        padding: 0;
+    }
+
+    /* Adjacent sibling selector */
+    .intro h2+p {
+        background-color: #f0f8ff;
+        padding: 10px;
+    }
+
+    /* general sibling selector */
+    .details h2~p {
+        margin-left: 20px;
+        color: #666;
+    }
+
+
+    .main-content .details .highlight p {
+        border-left: 4px solid #ffa500;
+        padding-left: 10px;
+    }
+
+
+    .header .nav .menu li a {
+        padding: 10px;
+        display: inline-block;
+    }
+
+    /* Semua adalah descendant selector: memilih <a> di dalam <li> yang di dalam .menu yang di dalam .nav yang di dalam .header */
+    .main-content>.intro>p {
+        font-size: 1.1rem;
+        line-height: 1.5;
+    }
+
+    /* Kombinasi dari > (child) dan spasi (descendant):
+   - .content-wrapper > .main-content: .main-content adalah child langsung dari .content-wrapper
+   - .details > .highlight: .highlight adalah child langsung dari .details
+   - p: adalah descendant dari .highlight*/
+    .content-wrapper>.main-content .details>.highlight p {
+        font-weight: bold;
+        background-color: #f9f9f9;
+    }
+
+
+    .header+.content-wrapper .main-content {
+        border-top: 1px solid #ddd;
+        margin-top: 20px;
+    }
+</style>
+
+<body>
+    <header class="header">
+        <nav class="nav">
+            <ul class="menu">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <div class="content-wrapper">
+        <aside class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="#">Link 1</a></li>
+                <li><a href="#">Link 2</a></li>
+                <li><a href="#">Link 3</a></li>
+                <li><a href="#">Link 4</a></li>
+            </ul>
+        </aside>
+
+
+        <main class="main-content">
+            <section class="intro">
+                <h1>Welcome to the Website</h1>
+                <p>This is an introduction section inside the main content.</p>
+                <div class="info-box">
+                    <h2>Info Box Title</h2>
+                    <p>Some more information in an info box.</p>
+                </div>
+            </section>
+
+
+            <section class="details">
+                <h2>Details Section</h2>
+                <p>This is a details section that contains more specific information.</p>
+                <p>Another paragraph in the details section.</p>
+                <div class="highlight">
+                    <p>Highlighted information in this div.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+
+    <footer class="footer">
+        <p>&#169; 2024 Your Website. All rights reserved.</p>
+    </footer>
+</body>
+
+
+</html>

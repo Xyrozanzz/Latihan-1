@@ -1,0 +1,142 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'quicksand', sans-serif;
+    background-color: beige;
+
+    margin: 0;
+    padding: 0;
+
+}
+
+
+h2,
+h3 {
+    color: rgb(85, 188, 214);
+}
+
+footer {
+    padding: 20px;
+    color: rgb(217, 215, 245);
+    background-color: rgb(113, 181, 221);
+    text-align: center;
+    font-weight: bold;
+}
+
+nav a {
+    font-size: 18px;
+    font-weight: 400;
+    text-decoration: none;
+    text-shadow: 2px 2px 2px;
+
+    color: beige;
+}
+
+nav a:hover {
+    font-weight: bold;
+}
+
+main {
+    padding: 20px;
+
+    display: flex;
+    gap: 1.5rem;
+
+}
+
+#content {
+    flex: 5;
+
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 1rem 2rem;
+}
+
+aside {
+    flex: 1;
+
+    display: flex;
+    flex-flow: column nowrap;
+}
+
+header {
+    display: inline;
+}
+
+.profile header {
+    text-align: center;
+}
+
+.featured-image {
+    width: 100%;
+    max-height: 300px;
+    object-fit: cover;
+    object-position: center;
+}
+
+.profile img {
+    width: 200px;
+}
+
+.card {
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+    border-radius: 5px;
+
+    padding: 20px;
+
+}
+
+.jumbotron {
+    font-size: 20px;
+    padding: 40px;
+    background-color: rgb(76, 160, 185);
+    text-align: center;
+    color: rgb(255, 255, 255);
+
+}
+
+nav ul {
+    padding-inline: 4rem;
+    display: flex;
+
+    gap: 2rem;
+}
+
+nav li {
+    list-style-type: none;
+}
+
+nav {
+    background-color: rgb(78, 86, 114);
+    padding: 5px;
+
+    position: sticky;
+    top: 0;
+}
+
+@media screen and (max-width: 1200px) {
+    main {
+        flex-flow: column nowrap;
+    }
+
+    main aside {
+        align-self: center;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    nav ul {
+        justify-content: center;
+    }
+
+    main aside {
+        align-self: stretch;
+    }
+
+}
+
+section {
+    text-align: left;
+}
